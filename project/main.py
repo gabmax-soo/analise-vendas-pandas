@@ -1,5 +1,6 @@
 import pandas as pd 
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 pasta_do_script = Path(__file__).parent
 
@@ -61,3 +62,19 @@ print(mes_com_maior_faturamento)
 caminho_exportacao = pasta_do_script/'Base_Vendas_Tratada.xlsx'
 
 df.to_excel(caminho_exportacao, index=False)
+
+# 1. Agrupamos o faturamento por todos os meses do ano (repare que tiramos o .head() e o sort_values para manter a ordem de 1 a 12)
+faturamento_por_mes = df.groupby('Mes')['Faturamento liquido'].sum()
+
+# 2. Chamamos o método .plot() direto na variável agrupada
+# kind='bar' cria o gráfico de barras, figsize ajusta a largura e altura da janela
+faturamento_por_mes.plot(kind='bar', color='royalblue', figsize=(10, 6))
+
+# 3. Deixando o gráfico com cara de profissional (títulos e rótulos)
+plt.title('Faturamento Líquido por Mês - 2022', fontsize=14)
+plt.xlabel('Mês do Ano', fontsize=12)
+plt.ylabel('Faturamento (R$)', fontsize=12)
+plt.xticks(rotation=0) # Mantém os números dos meses retos na horizontal
+
+# 4. Comando final que abre a janela do Windows exibindo o gráfico
+plt.show()
