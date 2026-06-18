@@ -36,5 +36,28 @@ top_3_produtos = df.groupby('Id Produto')["Qtd. Vendida"].sum().sort_values(asce
 print('---Top 3 produtos mais vendidos---')
 print(top_3_produtos)
 
+devolucao_por_loja =  df.groupby('Id Loja')["Qtd. Devolvida"].sum()
+vendas_por_loja = df.groupby('Id Loja')["Qtd. Vendida"].sum()
 
+taxa_por_loja = (devolucao_por_loja / vendas_por_loja)
 
+taxa_devolucao = taxa_por_loja.sort_values(ascending=False).head(5)
+
+print('---Top 5 Lojas com maior Taxa de devolução---')
+print(taxa_devolucao)
+
+cliente_vip = df.groupby('Id Cliente')["Faturamento liquido"].sum().sort_values(ascending=False).head(1)
+
+print('---Cliente que mais gerou receita em 2022---')
+print(cliente_vip)
+
+df['Mes'] = df['Data Venda'].dt.month
+
+mes_com_maior_faturamento = df.groupby('Mes')['Faturamento liquido'].sum().sort_values(ascending=False).head(1)
+
+print('---Mês com maior faturamento de 2022---')
+print(mes_com_maior_faturamento)
+
+caminho_exportacao = pasta_do_script/'Base_Vendas_Tratada.xlsx'
+
+df.to_excel(caminho_exportacao, index=False)
