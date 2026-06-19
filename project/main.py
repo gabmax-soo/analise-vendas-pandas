@@ -78,3 +78,13 @@ plt.xticks(rotation=0) # Mantém os números dos meses retos na horizontal
 
 # 4. Comando final que abre a janela do Windows exibindo o gráfico
 plt.show()
+
+# 1. Definimos o caminho do arquivo JSON
+caminho_json = pasta_do_script / 'top_produtos.json'
+
+# 2. Preparamos e exportamos os dados
+# O reset_index() é crucial aqui para transformar o 'Id Produto' de volta em uma coluna normal,
+# permitindo que ele vire uma chave nomeada dentro do objeto JSON.
+top_3_produtos.reset_index().to_json(caminho_json, orient='records', force_ascii=False)
+
+print(f' Arquivo JSON gerado com sucesso em: {caminho_json}')
